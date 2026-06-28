@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhonePe Transaction Analytics Dashboard</title>
+    <meta name="description" content="Enterprise-grade PhonePe transaction analytics dashboard with interactive filters, KPI tracking, and executive reporting">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-container">
+            <div class="loader-ring"></div>
+            <div class="loader-brand">PhonePe Analytics</div>
+            <p>Preparing your dashboard...</p>
+        </div>
+    </div>
+
+    <div class="dashboard" id="dashboard">
+        <!-- ═══ HEADER ═══ -->
+        <header class="dash-header">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                        <rect width="36" height="36" rx="10" fill="url(#pg)"/>
+                        <path d="M12 26V10h7a5.5 5.5 0 0 1 0 11h-5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs><linearGradient id="pg" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#5f259f"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">PhonePe</span>
+                    <span class="brand-sub">Transaction Analytics</span>
+                </div>
+            </div>
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label for="filter-month">Month</label>
+                    <select id="filter-month"><option value="all">All Months</option></select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-quarter">Quarter</label>
+                    <select id="filter-quarter"><option value="all">All Quarters</option></select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-status">Payment Status</label>
+                    <select id="filter-status"><option value="all">All Status</option></select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-service">Service</label>
+                    <select id="filter-service"><option value="all">All Services</option></select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-stype">Service Type</label>
+                    <select id="filter-stype"><option value="all">All Types</option></select>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══ KPI ROW ═══ -->
+        <div class="kpi-row">
+            <div class="kpi-card" style="--accent:#7c3aed">
+                <div class="kpi-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                <div class="kpi-body">
+                    <span class="kpi-value" id="kpi-txns">—</span>
+                    <span class="kpi-label">Total Transactions</span>
+                </div>
+            </div>
+            <div class="kpi-card" style="--accent:#06b6d4">
+                <div class="kpi-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                <div class="kpi-body">
+                    <span class="kpi-value" id="kpi-value">—</span>
+                    <span class="kpi-label">Transaction Value</span>
+                </div>
+            </div>
+            <div class="kpi-card" style="--accent:#3b82f6">
+                <div class="kpi-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                <div class="kpi-body">
+                    <span class="kpi-value" id="kpi-users">—</span>
+                    <span class="kpi-label">Total Users</span>
+                </div>
+            </div>
+            <div class="kpi-card" style="--accent:#10b981">
+                <div class="kpi-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                <div class="kpi-body">
+                    <span class="kpi-value" id="kpi-success">—</span>
+                    <span class="kpi-label">Successful Txns</span>
+                </div>
+            </div>
+            <div class="kpi-card" style="--accent:#f59e0b">
+                <div class="kpi-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                <div class="kpi-body">
+                    <span class="kpi-value" id="kpi-rate">—</span>
+                    <span class="kpi-label">Success Rate</span>
+                </div>
+            </div>
+            <div class="kpi-card" style="--accent:#ec4899">
+                <div class="kpi-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+                <div class="kpi-body">
+                    <span class="kpi-value" id="kpi-mom-txn">—</span>
+                    <span class="kpi-label">Txn MOM Growth</span>
+                </div>
+            </div>
+            <div class="kpi-card" style="--accent:#f97316">
+                <div class="kpi-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div>
+                <div class="kpi-body">
+                    <span class="kpi-value" id="kpi-mom-val">—</span>
+                    <span class="kpi-label">Value MOM Growth</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ MAIN GRID ═══ -->
+        <div class="main-grid">
+            <div class="left-col">
+                <!-- Row 1 -->
+                <div class="chart-row">
+                    <div class="chart-card"><div class="chart-header"><h3>Transactions Over Time</h3><span class="chart-badge">Line</span></div><div class="chart-body"><canvas id="chart-txn-time"></canvas></div></div>
+                    <div class="chart-card"><div class="chart-header"><h3>Transaction Value Trend</h3><span class="chart-badge">Area</span></div><div class="chart-body"><canvas id="chart-val-trend"></canvas></div></div>
+                </div>
+                <!-- Row 2 -->
+                <div class="chart-row">
+                    <div class="chart-card"><div class="chart-header"><h3>Service-wise Transaction Value</h3><span class="chart-badge">Bar</span></div><div class="chart-body"><canvas id="chart-service-bar"></canvas></div></div>
+                    <div class="chart-card"><div class="chart-header"><h3>Service Type Contribution</h3><span class="chart-badge">Treemap</span></div><div class="chart-body treemap-body"><div class="treemap-container" id="treemap"></div></div></div>
+                </div>
+                <!-- Row 3 -->
+                <div class="chart-row">
+                    <div class="chart-card"><div class="chart-header"><h3>Payment Status Distribution</h3><span class="chart-badge">Donut</span></div><div class="chart-body"><canvas id="chart-status-donut"></canvas></div></div>
+                    <div class="chart-card"><div class="chart-header"><h3>Failure Reason Analysis</h3><span class="chart-badge">Bar</span></div><div class="chart-body"><canvas id="chart-fail-reason"></canvas></div></div>
+                </div>
+                <!-- Row 4 -->
+                <div class="chart-row">
+                    <div class="chart-card"><div class="chart-header"><h3>Age Segment Contribution</h3><span class="chart-badge">Donut</span></div><div class="chart-body"><canvas id="chart-age-donut"></canvas></div></div>
+                    <div class="chart-card"><div class="chart-header"><h3>Monthly Transaction Analysis</h3><span class="chart-badge">Column</span></div><div class="chart-body"><canvas id="chart-monthly-bar"></canvas></div></div>
+                </div>
+                <!-- Row 5 -->
+                <div class="chart-row">
+                    <div class="chart-card"><div class="chart-header"><h3>Weekday vs Weekend Analysis</h3><span class="chart-badge">Stacked</span></div><div class="chart-body"><canvas id="chart-weekend"></canvas></div></div>
+                    <div class="chart-card"><div class="chart-header"><h3>Quarterly Performance Analysis</h3><span class="chart-badge">Column</span></div><div class="chart-body"><canvas id="chart-quarterly"></canvas></div></div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Insights Panel -->
+            <div class="right-col">
+                <div class="insight-panel">
+                    <div class="insight-panel-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        Business Insights
+                    </div>
+                    <div class="insight-card highlight" id="ins-high-txn-month"><div class="insight-icon purple"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="insight-title">Highest Transaction Month</div><div class="insight-value">—</div></div>
+                    <div class="insight-card" id="ins-high-rev-month"><div class="insight-icon cyan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="insight-title">Highest Revenue Month</div><div class="insight-value">—</div></div>
+                    <div class="insight-card" id="ins-most-service"><div class="insight-icon green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="insight-title">Most Used Service</div><div class="insight-value">—</div></div>
+                    <div class="insight-card highlight" id="ins-success-rate"><div class="insight-icon amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="insight-title">Success Rate</div><div class="insight-value">—</div></div>
+                    <div class="insight-card" id="ins-failed"><div class="insight-icon red"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="insight-title">Total Failed Transactions</div><div class="insight-value">—</div></div>
+                    <div class="insight-card" id="ins-fastest-growth"><div class="insight-icon pink"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="insight-title">Fastest Growing Month</div><div class="insight-value">—</div></div>
+                    <div class="insight-card highlight" id="ins-best-quarter"><div class="insight-icon orange"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><div class="insight-title">Best Performing Quarter</div><div class="insight-value">—</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>PhonePe Transaction Analytics Dashboard &bull; Enterprise BI Report &bull; Built with Chart.js</p>
+    </footer>
+    <script src="dashboard.js"></script>
+</body>
+</html>
