@@ -1,12 +1,21 @@
 # 📱 PhonePe Transaction Analytics Dashboard
 
-## 🚀 Overview
+## 🚀 Overview 
 
 An Enterprise-grade PhonePe Transaction Analytics Dashboard built using Power BI, HTML, CSS and JavaScript.
 
 This project demonstrates Business Intelligence, Executive KPI Reporting, Interactive Analytics, Dynamic Filtering and Data Visualization techniques.
+## 📸 Dashboard Preview
 
+![Dashboard Preview](dashboard-preview.png)
 ---
+## 📊 Analytics Dashboard
+
+![Analytics Dashboard](dashboard-analytics.png)
+
+## 📈 Executive Insights
+
+![Executive Insights](dashboard-insights.png)
 
 ## 📊 Dashboard Features
 
